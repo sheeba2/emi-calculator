@@ -1,0 +1,124 @@
+
+<div class="calculator-container">
+
+  <!-- Page Introduction -->
+  <div class="page-intro">
+    <div>
+      <h1>EMI Calculator</h1>
+      <p>Calculate your monthly loan payments and plan your finances better.</p>
+    </div>
+    <span class="calculator-badge">Loan Planning Tool</span>
+  </div>
+
+  <!-- Main Calculator Layout -->
+  <div class="calculator-grid">
+
+    <!-- Input Section -->
+    <div class="calculator-card input-card">
+        <form [formGroup]="emiForm" (ngSubmit)="onCalculate()">
+
+      <div class="card-heading">
+        <div>
+          <h2>Loan Details</h2>
+          <p>Enter your loan information below</p>
+        </div>
+        <div class="heading-icon">⌁</div>
+      </div>
+
+      <div class="form-group">
+        <label>Loan Amount (₹)</label>
+        <input type="number" placeholder="Enter loan amount" formControlName="loanAmount">
+        <small class="error-message" *ngIf="emiForm.get('loanAmount')?.touched && emiForm.get('loanAmount')?.invalid">
+            Please enter valid loan Amount
+        </small>
+      </div>
+
+     <div class="form-group">
+  <label>Annual Interest Rate (%)</label>
+  <input
+    type="number"
+    placeholder="Enter interest rate"
+    formControlName="annualInterestRate">
+
+  <small class="error-message"
+    *ngIf="emiForm.get('annualInterestRate')?.touched && emiForm.get('annualInterestRate')?.invalid">
+    Please enter a valid interest rate.
+  </small>
+</div>
+
+      <div class="form-group">
+  <label>Loan Tenure (Months)</label>
+  <input
+    type="number"
+    placeholder="Enter tenure in months"
+    formControlName="tenureMonths">
+
+  <small class="error-message"
+    *ngIf="emiForm.get('tenureMonths')?.touched && emiForm.get('tenureMonths')?.invalid">
+    Please enter a valid tenure.
+  </small>
+</div>
+
+
+    <button class="calculate-btn" type="submit" [disabled]="isLoading">
+  {{ isLoading ? 'Calculating...' : 'Calculate EMI' }} <span>→</span>
+</button>
+
+      <p class="form-note">Your financial information is used only to calculate your EMI.</p>
+
+</form>
+</div>
+
+
+    <!-- Results Section -->
+    <div class="results-section">
+
+      <div class="result-heading">
+        <div>
+          <h2>Calculation Overview</h2>
+          <p>Your loan repayment summary</p>
+        </div>
+        <span class="result-status">Ready to calculate</span>
+      </div>
+
+      <div class="summary-grid">
+
+        <div class="summary-card primary-card">
+          <span class="summary-label">Monthly EMI</span>
+          <h3>₹{{ emiResult?.monthlyEmi ?? '0.00' }}</h3>
+          <span class="summary-description">Your monthly installment</span>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Principal Amount</span>
+          <h3>₹{{ emiForm.get('loanAmount')?.value ?? '0.00' }}</h3>
+          <span class="summary-description">Original loan amount</span>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Total Interest</span>
+          <h3>	₹{{ emiResult?.totalInterest ?? '0.00' }}</h3>
+          <span class="summary-description">Interest over loan tenure</span>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Total Payment</span>
+          <h3>₹{{ emiResult?.totalPayment ?? '0.00' }}</h3>
+          <span class="summary-description">Principal + Interest</span>
+        </div>
+
+      </div>
+
+      <div class="chart-placeholder">
+        <div>
+          <div class="chart-icon">◉</div>
+          <h3>Loan Breakdown</h3>
+          <p>Your principal and interest distribution will appear here after calculation.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

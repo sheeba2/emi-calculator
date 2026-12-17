@@ -1,0 +1,88 @@
+
+.top-header {
+  min-height: 85px;
+  background: #ffffff;
+  border-bottom: 1px solid #e9edf3;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.breadcrumb span {
+  color: #9aa3b4;
+}
+
+.breadcrumb strong {
+  color: #26334d;
+  font-weight: 600;
+}
+
+.header-left p {
+  font-size: 11px;
+  color: #929caf;
+  margin: 7px 0 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #68748a;
+  font-size: 12px;
+}
+
+.date-icon {
+  font-size: 18px;
+  color: #315efb;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 1px solid #e9edf3;
+  padding-left: 22px;
+}
+
+.profile-avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #e7edff;
+  color: #315efb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-info strong {
+  font-size: 12px;
+  color: #26334d;
+}
+
+.profile-info span {
+  font-size: 10px;
+  color: #929caf;
+}
